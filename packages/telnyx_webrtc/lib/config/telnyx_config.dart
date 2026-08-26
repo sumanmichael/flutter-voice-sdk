@@ -7,6 +7,7 @@ import 'package:telnyx_webrtc/model/tx_server_configuration.dart';
 import 'package:telnyx_webrtc/model/errors/media_permissions_recovery_config.dart';
 import 'package:telnyx_webrtc/config/debug_output.dart';
 import 'package:telnyx_webrtc/config/debug_log_level.dart';
+import 'package:telnyx_webrtc/model/push_environment.dart';
 
 // Re-export MediaPermissionsRecoveryConfig so consumers can configure inbound
 // media-permission recovery from telnyx_config.dart directly.
@@ -18,6 +19,7 @@ export 'package:telnyx_webrtc/utils/logging/global_logger.dart';
 // Re-export debug enums so consumers don't need a separate import.
 export 'package:telnyx_webrtc/config/debug_output.dart';
 export 'package:telnyx_webrtc/config/debug_log_level.dart';
+export 'package:telnyx_webrtc/model/push_environment.dart';
 
 // Re-export CallReportOptions so tests/consumers can import it from telnyx_config.dart
 export 'package:telnyx_webrtc/utils/stats/call_report_collector.dart'
@@ -30,6 +32,7 @@ class Config {
     required this.sipCallerIDName,
     required this.sipCallerIDNumber,
     this.notificationToken,
+    this.pushEnvironment,
     this.autoReconnect,
     this.logLevel = LogLevel.all,
     required this.debug,
@@ -68,6 +71,12 @@ class Config {
 
   /// Token used to register the device for notifications if required (FCM or APNS)
   final String? notificationToken;
+
+  /// APNs environment associated with [notificationToken].
+  ///
+  /// When omitted, debug-mode builds use [PushEnvironment.debug] and all
+  /// other builds use [PushEnvironment.production].
+  final PushEnvironment? pushEnvironment;
 
   /// Flag to decide whether or not to attempt a reconnect (3 attempts) in the case of a login failure with legitimate credentials
   final bool? autoReconnect;
@@ -246,6 +255,7 @@ class CredentialConfig extends Config {
     required super.sipCallerIDName,
     required super.sipCallerIDNumber,
     super.notificationToken,
+    super.pushEnvironment,
     super.autoReconnect,
     required super.logLevel,
     required super.debug,
@@ -320,6 +330,7 @@ class TokenConfig extends Config {
     required super.sipCallerIDName,
     required super.sipCallerIDNumber,
     super.notificationToken,
+    super.pushEnvironment,
     super.autoReconnect,
     required super.logLevel,
     required super.debug,
